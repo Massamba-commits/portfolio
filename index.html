@@ -1,1038 +1,127 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio - B.Massamba Diouf</title>
-  <link href="./output.css" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body {background: linear-gradient(135deg #fffbeb 0% #fef3c7 100%);
-        font-family: 'Poppins', sans-serif;
-    }
-     header {
-        background: rgba(254, 243, 199, 0.95) !important;
-        border-bottom: 2px solid #d97706;
-    }
-    
-    nav a {
-        color: #92400e !important;
-    }
-
-     nav a:hover {
-        color: #d97706 !important;
-    }
-    
-    .btn, .bg-gradient-to-r {
-        background: linear-gradient(135deg, #060606, #0c0c0c) !important;
-    }
-    
-    #accueil {
-        background: linear-gradient(135deg, rgba(146, 64, 14, 0.9) 0%, rgba(217, 119, 6, 0.8) 100%);
-    }
-    
-    section {
-        background: #fffbeb;
-    }
-    
-    section:nth-child(even) {
-        background: #fef3c7;
-    }
-    
-    .bg-white {
-        background: white !important;
-        border: 2px solid #fde68a;
-    }
-    
-    .border-cyan-400, .border-cyan-500 {
-        border-color: #d97706 !important;
-    }
-    
-    .bg-cyan-400, .bg-cyan-500 {
-        background-color: #d97706 !important;
-    }
-    
-    .text-cyan-400, .text-cyan-500 {
-        color: #92400e !important;
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bathie Massamba Diouf, développeur web full stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 1.05rem/1.65 'DM Sans',system-ui,sans-serif;background:#fff;color:#101a3a}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #ff7a1a;outline-offset:3px}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.1}
+.wrap{width:min(1100px,100% - 2.5rem);margin:auto}
+.top{background:#1b36c9;color:#fff}
+header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding:1.5rem 0}
+header a{text-decoration:none;margin-right:1.25rem;font-weight:600}
+.hero{padding:4rem 0 5rem}
+h1{font-size:clamp(2.5rem,7vw,5.2rem);letter-spacing:-.035em;max-width:15ch}
+.hero p{font-size:1.2rem;max-width:38rem;margin:1.5rem 0 2rem;color:#dfe4ff}
+.btn{display:inline-block;background:#ffd23f;color:#101a3a;font-weight:600;text-decoration:none;border-radius:8px;padding:.75rem 1.5rem}
+section{padding:4.5rem 0 0}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:1rem}
+.layer{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:1rem 0;border-bottom:1px solid #dde1f0}
+.layer h3{width:150px;font-size:1.05rem}
+button{font:600 .95rem 'DM Sans',system-ui,sans-serif;background:#eef0fb;color:#101a3a;border:0;border-radius:99px;padding:.4rem 1rem;cursor:pointer}
+button[aria-pressed=true]{background:#1b36c9;color:#fff}
+#etat{margin:1.25rem 0;color:#4a5578;min-height:1.7em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.project{border:1px solid #dde1f0;border-radius:14px;overflow:hidden;transition:opacity .25s}
+.project img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#eef0fb}
+.project div{padding:1.25rem}
+.project small{display:block;margin-top:.5rem;color:#1b36c9;font-weight:600}
+.project.off{opacity:.25}
+.job{display:grid;grid-template-columns:200px 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #dde1f0}
+.job b{color:#1b36c9}
+footer{margin-top:5rem;background:#101a3a;color:#fff;padding:4rem 0}
+footer p{margin:1rem 0 1.5rem}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:.25rem}.layer h3{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{transition:none}}
+.ph{display:grid;place-items:center;aspect-ratio:16/10;background:#1b36c9;color:#fff;font:700 1.5rem "Space Grotesk",sans-serif;text-align:center;padding:1rem}
+.links a{display:inline-block;margin:.75rem 1rem 0 0;font-weight:600;color:#1b36c9}
+.moi{display:block;width:180px;height:180px;object-fit:cover;border-radius:50%;border:4px solid #ffd23f;margin-top:2rem}
+.moi[hidden],img[hidden]{display:none}
+p.ph{aspect-ratio:16/5;font-size:1.25rem}
+@media(min-width:1100px){.hero{position:relative}.moi{position:absolute;right:0;top:5rem;width:230px;height:230px;margin:0}}
+</style>
 </head>
 <body>
-    <!-- Partie navigation -->
-   <!-- Header-->
-<header class="fixed top-0 left-0 right-0 z-50 h-20 bg-white/100 backdrop-blur-md shadow-md transition-all duration-200">
-    <div class="max-w-7xl mx-auto px-6  md:px-10">
-        <div class="flex justify-between items-center py-4">
-            <!-- Logo -->
-            <div class="flex items-center">
-                <img src="src/images porfolio/Design sans titre.png" 
-                     class="w-16 h-16 md:w-20 md:h-10 hover:scale-110 transition-transform duration-300" 
-                     alt="Logo BathiE MassambA DiouF">
-            </div>
+<div class="top"><div class="wrap">
+  <header><strong>B. Massamba Diouf</strong><nav><a href="#stack">Stack et projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><a href="https://github.com/Massamba-commits" target="_blank" rel="noopener">GitHub</a></nav></header>
+  <div class="hero">
+    <h1>Je construis des applications web, de l’écran à la base de données.</h1>
+    <p>Je suis Bathie Massamba Diouf, développeur web full stack à Dakar, étudiant en génie informatique et à la recherche d’un stage ou d’une alternance.</p>
+    <a class="btn" href="#stack">Explorer mon travail</a> <a class="btn" href="#" data-cv download="CV_Bathie_Massamba_Diouf.pdf">Télécharger mon CV</a>
+    <img class="moi" src="src/photo.jpg" alt="Bathie Massamba Diouf" hidden onload="this.hidden=false">
+  </div>
+</div></div>
 
-            <!-- Navigation-->
-            <nav class="hidden md:block">
-                <ul class="flex gap-2 lg:gap-4">
-                    <li>
-                        <a href="#presentation" 
-                           class="group relative px-4 py-2 text-sm lg:text-base font-semibold text-gray-700 
-                                  hover:text-cyan-500 transition-all duration-300">
-                            Présentation
-                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#formation" 
-                           class="group relative px-4 py-2 text-sm lg:text-base font-semibold text-gray-700 
-                                  hover:text-cyan-500 transition-all duration-300">
-                            Formation
-                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#experiences" 
-                           class="group relative px-4 py-2 text-sm lg:text-base font-semibold text-gray-700 
-                                  hover:text-cyan-500 transition-all duration-300">
-                            Expériences
-                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#competences" 
-                           class="group relative px-4 py-2 text-sm lg:text-base font-semibold text-gray-700 
-                                  hover:text-cyan-500 transition-all duration-300">
-                            Compétences
-                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#projets" 
-                           class="group relative px-4 py-2 text-sm lg:text-base font-semibold text-gray-700 
-                                  hover:text-cyan-500 transition-all duration-300">
-                            Projets
-                            <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyan-500 group-hover:w-full transition-all duration-300"></span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#contact" 
-                           class="px-6 py-2 text-sm lg:text-base font-semibold text-white bg-gradient-to-r 
-                                  from-cyan-500 to-blue-500 rounded-full hover:from-cyan-600 hover:to-blue-600 
-                                  shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                            Contact
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-
-            <!-- Bouton Menu Mobile -->
-            <button id="mobile-menu-btn" class="md:hidden text-gray-700 hover:text-cyan-500 focus:outline-none">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-        </div>
-
-        <!-- Menu Mobile -->
-        <div id="mobile-menu" class="hidden md:hidden pb-4">
-            <ul class="flex flex-col gap-2">
-                <li><a href="#presentation" class="block px-4 py-2 text-gray-700 hover:bg-cyan-50 hover:text-cyan-500 rounded transition-colors">Présentation</a></li>
-                <li><a href="#formation" class="block px-4 py-2 text-gray-700 hover:bg-cyan-50 hover:text-cyan-500 rounded transition-colors">Formation</a></li>
-                <li><a href="#experiences" class="block px-4 py-2 text-gray-700 hover:bg-cyan-50 hover:text-cyan-500 rounded transition-colors">Expériences</a></li>
-                <li><a href="#competences" class="block px-4 py-2 text-gray-700 hover:bg-cyan-50 hover:text-cyan-500 rounded transition-colors">Compétences</a></li>
-                <li><a href="#projets" class="block px-4 py-2 text-gray-700 hover:bg-cyan-50 hover:text-cyan-500 rounded transition-colors">Projets</a></li>
-                <li><a href="#contact" class="block px-4 py-2 text-center text-white bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full hover:from-cyan-600 hover:to-blue-600 transition-colors">Contact</a></li>
-            </ul>
-        </div>
-    </div>
-</header>
-
-<!-- Section Hero/Accueil avec Animation -->
-<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-    <!-- Image d'arrière-plan avec parallax -->
-    <div 
-        class="absolute inset-0 bg-cover bg-center bg-no-repeat transform scale-105"
-        style="background-image: url('images porfolio/3d-render-robot-sitting-mouse.jpg');">
-    </div>
-    
-    <!-- Overlay avec gradient moderne -->
-    <div class="absolute inset-0 bg-gradient-to-b from-black/90 via-black/80 to-black/70"></div>
-    
-    <!-- Éléments décoratifs animés -->
-    <div class="absolute top-20 left-10 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl animate-pulse"></div>
-    <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse delay-700"></div>
-    
-    <!-- Contenu principal -->
-    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 md:px-10 text-center">
-        <!-- Badge animé -->
-        <div class="inline-flex items-center gap-2 px-6 pt-2 bg-white/10 backdrop-blur-md rounded-full 
-                    border border-white/20 mb-8 animate-fade-in-down">
-            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-            <span class="text-white text-sm font-medium ">Disponible pour des opportunités</span>
-        </div>
-
-        <!-- Titre principal avec animation -->
-        <div class="space-y-4 animate-fade-in-up">
-            <p class="text-xl md:text-2xl font-light text-cyan-400 tracking-wide">
-                Développeur Web Full Stack
-            </p>
-            
-            <h1 class="text-4xl md:text-6xl lg:text-8xl font-bold text-white leading-tight">
-                <span class="inline-block transform hover:scale-110 transition-transform duration-300">
-                    <span class="from-cyan-400 to-blue-500">
-                        BathiE
-                    </span>
-                </span>
-                <br/>
-                <span class="text-white">MassambA DiouF</span>
-            </h1>
-
-            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mt-6 leading-relaxed">
-                Passionné par la création d'applications web innovantes et l'apprentissage continu des technologies modernes
-            </p>
-        </div>
-       
-    </div>
- <div class="flex flex-row  gap-2 justify-center  ">
-            <a href="#projets" 
-               class="group px-6 py-3 pt-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-orange-800 font-semibold 
-                      rounded-full hover:from-cyan-600 hover:to-blue-600 shadow-2xl hover:shadow-cyan-500/50 
-                      transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2">
-                Voir mes projets
-                
-            </a>
-            <a href="#contact" 
-               class="px-7 py-3 bg-orange-800 backdrop-blur-md text-black font-semibold rounded-full 
-                      border-2 border-white/30 hover:bg-white/20 hover:border-white/50 
-                      transition-all duration-300 transform hover:scale-105">
-                Me contacter
-            </a>
-        </div>
-
+<main class="wrap">
+<section id="stack">
+  <h2>Ma stack et mes projets</h2>
+  <p>Touchez une technologie pour voir où je l’ai utilisée.</p>
+  <div id="layers"></div>
+  <p style="margin-top:1rem"><strong>Aussi :</strong> Git, Vercel, algorithmique, CCNA, réseau et câblage, virtualisation (Proxmox, VMware), sécurité informatique, Word, PowerPoint, Excel, Illustrator (bases).</p>
+  <p id="etat" aria-live="polite"></p>
+  <div class="grid" id="projets"></div>
 </section>
 
-<!-- Section À Propos -->
-<section id="presentation" class="py-20 md:py-32 px-6 md:px-10 bg-gradient-to-br from-white via-gray-50 to-cyan-50">
-    <div class="max-w-6xl mx-auto">
-        <!-- En-tête de section -->
-        <div class="text-center mb-16">
-            <h2 class="text-4xl md:text-5xl font-bold text-orange-800 mb-4">
-                À propos de
-                <span class=" bg-clip-text  from-cyan-500 to-blue-500">moi</span>
-            </h2>
-            <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto rounded-full"></div>
-        </div>
-
-        <!-- Contenu avec grille -->
-        <div class="grid md:grid-cols-2 gap-12 items-center">
-            <!-- Colonne texte -->
-            <div class="space-y-6">
-                <div class=" rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-shadow duration-300 border-l-4 border-orange-800">
-                    <div class="flex items-start gap-4">
-                        <div class="flex-shrink-0">
-                            <div class="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center ">
-                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-800 mb-3">Étudiant Spécialisé</h3>
-                            <p class="text-gray-700 leading-relaxed">
-                                En développement web full-stack, passionné par la création d'applications innovantes 
-                                et l'apprentissage continu des technologies modernes.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-orange-800 rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-shadow duration-300 border-l-4 border-blue-500">
-                    <div class="flex items-start gap-4">
-                        <div class="flex-shrink-0">
-                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 border-white rounded-lg flex items-center justify-center">
-                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-3">Passion & Expertise</h3>
-                            <p class="text-white leading-relaxed">
-                                Je combine apprentissage académique et projets pratiques pour développer mes compétences 
-                                techniques en programmation et design web.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-orange-800 rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-shadow duration-300 border-l-4 border-purple-400">
-                    <div class="flex items-start gap-4">
-                        <div class="flex-shrink-0">
-                            <div class="w-12 h-12 bg-gradient-to-br from-purple-500 border-white rounded-lg flex items-center justify-center">
-                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                            </div>
-                        </div>
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-3">Toujours en Évolution</h3>
-                            <p class="text-white leading-relaxed">
-                                À la recherche de nouveaux défis et opportunités d'apprentissage pour perfectionner 
-                                mon expertise et contribuer à des projets innovants.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- infos -->
-            <div class="space-y-6">
-                <div class="bg-gradient-to-br from-orange-800 to-orange-800 rounded-2xl shadow-2xl p-8 text-white">
-                    <h3 class="text-2xl font-bold mb-6">En chiffres</h3>
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between p-4 bg-white/10 rounded-lg backdrop-blur-sm">
-                            <span class="font-semibold">Projets réalisés</span>
-                            <span class="text-3xl font-bold">4+</span>
-                        </div>
-                        <div class="flex items-center justify-between p-4 bg-white/10 rounded-lg backdrop-blur-sm">
-                            <span class="font-semibold">Technologies maîtrisées</span>
-                            <span class="text-3xl font-bold">7+</span>
-                        </div>
-                        <div class="flex items-center justify-between p-4 bg-white/10 rounded-lg backdrop-blur-sm">
-                            <span class="font-semibold">Années d'expérience</span>
-                            <span class="text-3xl font-bold">2+</span>
-                        </div>
-                        <div class="flex items-center justify-between p-4 bg-white/10 rounded-lg backdrop-blur-sm">
-                            <span class="font-semibold">Taux de satisfaction</span>
-                            <span class="text-3xl font-bold">100%</span>
-                        </div>
-                    </div>
-                </div>
-             
-            </div>
-        </div>
-    </div>
+<section id="parcours">
+  <h2>Expérience</h2>
+  <div class="job"><b>2026, 3 mois</b><div><h3>Stagiaire, Aiglix LAB</h3><p>Réalisation d’Aiglix Immo, une plateforme immobilière.</p></div></div>
+  <div class="job"><b>2026, 1 mois</b><div><h3>Stagiaire, TGI</h3><p>Conception et mise en place d’une plateforme de système d’activité.</p></div></div>
+  <div class="job"><b>2024</b><div><h3>Stagiaire, Aiglix LAB</h3><p>Base de données MySQL et site WordPress livré en 2 semaines.</p></div></div>
+  <h2 style="margin-top:3rem">Formation</h2>
+  <div class="job"><b>2026–2027</b><div><h3>Licence 3, génie informatique</h3><p>UNIPRO, en cours</p></div></div>
+  <div class="job"><b>2024–2025</b><div><h3>Licence 2, génie informatique</h3><p>UNIPRO</p></div></div>
+  <div class="job"><b>2023–2024</b><div><h3>Licence 1, génie informatique</h3><p>UNIPRO</p></div></div>
+  <div class="job"><b>2023</b><div><h3>MPI (mathématiques, physique, informatique)</h3><p>UCAD</p></div></div>
+  <div class="job"><b>2022</b><div><h3>Baccalauréat scientifique S2</h3><p>Lycée de Kébémer</p></div></div>
 </section>
+</main>
 
-<!-- Script pour le menu mobile -->
+<footer id="contact"><div class="wrap">
+  <h2>Vous recrutez ? Parlons-en.</h2>
+  <p><a href="mailto:bathiemassambadiouf84@gmail.com">bathiemassambadiouf84@gmail.com</a><br><a href="tel:+221773951663">+221 77 395 16 63</a><br><a href="tel:+221705579566">+221 70 557 95 66</a><br>Parcelles, Dakar, Sénégal<br><a href="https://linkedin.com/in/bathie-massamba-diouf-3a6155373" target="_blank" rel="noopener">LinkedIn</a></p>
+  <a class="btn" href="mailto:bathiemassambadiouf84@gmail.com">M’écrire</a> <a class="btn" href="#" data-cv download="CV_Bathie_Massamba_Diouf.pdf">Télécharger mon CV</a>
+</div></footer>
+
 <script>
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    
-    mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-    });
-
-    // Fermer le menu au clic sur un lien
-    const mobileLinks = mobileMenu.querySelectorAll('a');
-    mobileLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-        });
-    });
-
-    // Smooth scroll
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
+const layers={
+ 'Interface':['HTML','CSS','Tailwind CSS','JavaScript','TypeScript','React','WordPress'],
+ 'Serveur':['Node.js','NestJS','Python','Java','C','PHP','Swagger'],
+ 'Données et outils':['MySQL','PostgreSQL','Supabase','GitHub']
+};
+const dir='src/images porfolio/',p='src/projets/',g='https://github.com/Massamba-commits/';
+const projects=[
+ ['SENBibliothèque','Gestion de bibliothèque : catalogue, emprunts, comptes lecteurs et administration.',p+'bibliotheque.jpg',['React','TypeScript','NestJS','Tailwind CSS','Swagger','PostgreSQL','GitHub'],[['Voir en ligne','https://massamba-commits.github.io/Bibliotheque/'],['Code interface',g+'Bibliotheque'],['Code API',g+'senbib-backend']]],
+ ['SALMANE_UNIVERS','Boutique en ligne : panier, commandes, paiement PayTech et NabooPay, e-mails Brevo, livraisons et administration.',p+'salmane_univers.jpg',['React','TypeScript','NestJS','Tailwind CSS','Supabase','GitHub'],[['Voir en ligne','https://parfum-shop-pi.vercel.app'],['Code',g+'parfum-shop']]],
+ ['Aiglix Immo','Plateforme immobilière réalisée en stage.',p+'aiglix-immo.jpg',['TypeScript','NestJS','Node.js','MySQL'],[]],
+ ['Gestionnaire de tâches','Application de gestion de tâches.',p+'taches.jpg',['TypeScript','NestJS','Node.js','Tailwind CSS','MySQL'],[]],
+ ['Système d’activité TGI','Application avec authentification et paiement, liée au stage chez TGI.',p+'tgi.jpg',['React','Python','PostgreSQL','GitHub'],[['Code',g+'Systeme-Activite-TGI']]],
+ ['Application météo','Interface en TypeScript et API en Python.',p+'meteo.jpg',['TypeScript','Python','GitHub'],[['Code',g+'app_meteo']]],
+ ['Recevabilité électorale','Application de bureau pour gérer candidatures et parrainages.',p+'electorale.jpg',['Python','GitHub'],[['Code',g+'recevabilite_electoral']]],
+ ['Gestion de contacts','Application Python de gestion de contacts.',p+'contacts.jpg',['Python','GitHub'],[['Code',g+'Gestions_Contacts']]],
+];
+const $=id=>document.getElementById(id);
+$('layers').innerHTML=Object.entries(layers).map(([n,t])=>`<div class="layer"><h3>${n}</h3>${t.map(x=>`<button type="button" aria-pressed="false">${x}</button>`).join('')}</div>`).join('');
+$('projets').innerHTML=projects.map(([n,d,img,t,l])=>`<article class="project"><p class="ph">${n}</p><img src="${img}" alt="Aperçu : ${n}" hidden onload="this.hidden=false;this.previousElementSibling.remove()"><div><h3>${n}</h3><p>${d}</p><small>${t.join(', ')}</small><p class="links">${l.map(([x,u])=>`<a href="${u}" target="_blank" rel="noopener">${x}</a>`).join('')}</p></div></article>`).join('');
+const buttons=[...document.querySelectorAll('button')];
+buttons.forEach(b=>b.addEventListener('click',()=>{
+ const on=b.getAttribute('aria-pressed')!=='true';
+ buttons.forEach(x=>x.setAttribute('aria-pressed',x===b&&on));
+ const tech=b.textContent;
+ let n=0;
+ document.querySelectorAll('.project').forEach((c,i)=>{
+  const match=projects[i][3].includes(tech);
+  if(match)n++;
+  c.classList.toggle('off',on&&!match);
+ });
+ $('etat').textContent=!on?'':n?`${tech} : ${n} projet(s) présenté(s) ici.`:`${tech} : aucun des projets présentés ici.`;
+}));
 </script>
-
-<style>
-    @keyframes fade-in-down {
-        from {
-            opacity: 0;
-            transform: translateY(-20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    
-    @keyframes fade-in-up {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    
-    @keyframes fade-in {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-    
-    .animate-fade-in-down {
-        animation: fade-in-down 1s ease-out;
-    }
-    
-    .animate-fade-in-up {
-        animation: fade-in-up 1s ease-out 0.3s both;
-    }
-    
-    .animate-fade-in {
-        animation: fade-in 1s ease-out 0.6s both;
-    }
-</style>
-   <!-- SECTION FORMATION -->
-<section id="formation" class="py-16 px-10 bg-gradient-to-br from-gray-50 to-white">
-    <div class="max-w-6xl mx-auto">
-        <h1 class="text-3xl font-bold text-gray-800 mb-12 border-b-4 border-cyan-400 inline-block pb-2">
-            FORMATIONS
-        </h1>
-        
-        <div class="space-y-8">
-            <!-- Formation 1 -->
-            <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-2xl transition-shadow duration-300 border-l-4 border-cyan-400">
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
-                    <div>
-                        <h2 class="text-xl font-bold text-gray-800 mb-2">
-                            Licence en Génie Informatique / Développement Web
-                        </h2>
-                        <p class="text-orange-700 font-semibold text-lg">Univers Professionnel</p>
-                    </div>
-                    <div class="mt-4 md:mt-0">
-                        <span class="bg-orange-700 text-white px-4 py-2 rounded-full text-sm font-semibold">
-                            2024 - 2026
-                        </span>
-                    </div>
-                </div>
-                
-                <div class="mb-4">
-                    <p class="text-gray-800 mb-2">
-                        <span class="font-semibold text-gray-800">Spécialisation :</span> 
-                        Développement Full-Stack
-                    </p>
-                </div>
-                
-                <div>
-                    <p class="font-semibold text-gray-800 mb-3">Compétences acquises :</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">HTML</span>
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">CSS</span>
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">JavaScript</span>
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">Java</span>
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">Python</span>
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">Bases de données</span>
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">Gestion de projet</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SECTION EXPERIENCES -->
-<section id="experiences" class="py-16 px-10 bg-white">
-    <div class="max-w-6xl mx-auto">
-        <h1 class="text-3xl font-bold text-gray-800 mb-12 border-b-4 border-cyan-400 inline-block pb-2">
-            EXPÉRIENCES
-        </h1>
-        
-        <div class="space-y-8">
-            <!-- Expérience 1-->
-            <div class="rounded-xl  shadow-lg p-8 hover:shadow-2xl transition-shadow duration-300 border-l-4 border-cyan-400">
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
-                    <div>
-                        <h2 class="text-xl font-bold text-gray-800 mb-2">
-                            Stagiaire Développeur Web Junior
-                        </h2>
-                        <p class="text-cyan-600 font-semibold text-lg flex items-center gap-2">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z " clip-rule="evenodd"/>
-                            </svg>
-                            KeOpsTech
-                        </p>
-                    </div>
-                    <div class="mt-4 md:mt-0">
-                        <span class="bg-orange-700 text-white px-4 py-2 rounded-full text-sm font-semibold">
-                            Mars 2025 • 1 mois
-                        </span>
-                    </div>
-                </div>
-                
-                <div class="mb-4">
-                    <p class="font-semibold text-gray-800 mb-3">Missions :</p>
-                    <ul class="space-y-2 text-black">
-                        <li class="flex items-start gap-2">
-                            <span class="text-orange-700 mt-1">▸</span>
-                            <span>Développement de sites web avec HTML/CSS</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-orange-700 mt-1">▸</span>
-                            <span>Intégration et personnalisation de thèmes WordPress</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-cyan-500 mt-1">▸</span>
-                            <span>Scripting et automatisation en Python</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <p class="font-semibold text-gray-800 mb-2">Technologies utilisées :</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">HTML</span>
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">WordPress</span>
-                        <span class="bg-orange-700 text-white px-3 py-1 rounded-md text-sm">Python</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Expérience 2-->
-            <div class=" rounded-xl shadow-lg p-8 hover:shadow-2xl transition-shadow duration-300 border-l-4 border-orange-500">
-                <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4">
-                    <div>
-                        <h2 class="text-xl font-bold text-gray-800 mb-2">
-                            Projet Freelance - Site Vitrine
-                        </h2>
-                        <p class="text-gray-800 font-semibold text-sm text-orange-700">
-                            Développeur Web Indépendant
-                        </p>
-                    </div>
-                    <div class="mt-4 md:mt-0">
-                        <span class="bg-orange-700 text-white px-4 py-2 rounded-full text-sm font-semibold">
-                            Projet Personnel
-                        </span>
-                    </div>
-                </div>
-                
-                <div>
-                    <p class="font-semibold text-gray-800 mb-3">Réalisations :</p>
-                    <ul class="space-y-2 text-gray-700">
-                        <li class="flex items-start gap-2">
-                            <span class="texte-orange-700 mt-1">▸</span>
-                            <span>Création d'un site vitrine responsive pour une boutique de mode</span>
-                        </li>
-                        <li class="flex items-start gap-2 ">
-                            <span class="text-orange-700 mt-1">▸</span>
-                            <span>Mise en place d'un formulaire de contact fonctionnel</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <span class="text-orange-700 mt-1">▸</span>
-                            <span>Gestion de base de données SQL et NoSQL</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="competences" class="py-16 px-6 md:px-10 bg-gradient-to-br from-gray-50 via-white to-cyan-50">
-    <div class="max-w-7xl mx-auto">
-        <!-- En-tête de section -->
-        <div class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
-                Compétences
-                <span class="text-cyan-500">Full Stack</span>
-            </h1>
-            <div class="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto rounded-full"></div>
-            <p class="mt-4 text-gray-600 text-lg">Technologies et outils que je maîtrise</p>
-        </div>
-        
-        <!-- Grid competenc-->
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
-
-            <!-- Compétence 1: HTML/CSS -->
-            <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                <div class="aspect-square relative">
-                    <img src="src/images porfolio/HTML5_logo_and_wordmark.svg.png" 
-                         alt="HTML CSS" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-cyan-600 via-cyan-600/50 to-transparent opacity-60"></div>
-                    
-                    <!-- Badge de titre -->
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
-                        <p class="text-white text-sm md:text-base font-bold text-center">HTML/CSS</p>
-                    </div>
-                    
-                    <!-- Info-->
-                    <div class="absolute inset-0 bg-gradient-to-t from-cyan-600 via-cyan-600/95 to-cyan-500/90
-                                opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                                p-4 flex flex-col justify-center items-center text-white">
-                        <div class="text-center space-y-2">
-                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
-                            </svg>
-                            <p class="text-xs font-semibold">HTML5</p>
-                            <p class="text-xs font-semibold">CSS3 & Tailwind</p>
-                            <p class="text-xs">Design Responsive</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Compétence 2: JavaScript -->
-            <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                <div class="aspect-square relative">
-                    <img src="src/images porfolio/images js.png" 
-                         alt="JavaScript" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-yellow-600 via-yellow-600/50 to-transparent opacity-60"></div>
-                    
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
-                        <p class="text-white text-sm md:text-base font-bold text-center">JavaScript</p>
-                    </div>
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-yellow-600 via-yellow-600/95 to-yellow-500/90
-                                opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                                p-4 flex flex-col justify-center items-center text-white">
-                        <div class="text-center space-y-2">
-                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                            </svg>
-                            <p class="text-xs font-semibold">ES6+</p>
-                            <p class="text-xs font-semibold">TypeScript</p>
-                            <p class="text-xs">React & DOM</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Compétence 3: Java -->
-            <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                <div class="aspect-square relative">
-                    <img src="src/images porfolio/java.png" 
-                         alt="Java" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-red-600 via-red-600/50 to-transparent opacity-60"></div>
-                    
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
-                        <p class="text-white text-sm md:text-base font-bold text-center">Java</p>
-                    </div>
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-red-600 via-red-600/95 to-red-500/90
-                                opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                                p-4 flex flex-col justify-center items-center text-white">
-                        <div class="text-center space-y-2">
-                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm3.293 1.293a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 01-1.414-1.414L7.586 10 5.293 7.707a1 1 0 010-1.414zM11 12a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
-                            </svg>
-                            <p class="text-xs font-semibold">POO</p>
-                            <p class="text-xs font-semibold">Spring Boot</p>
-                            <p class="text-xs">Gestion de projets</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Compétence 4: Python -->
-            <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                <div class="aspect-square relative">
-                    <img src="src/images porfolio/python.png" 
-                         alt="Python" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-blue-600 via-blue-600/50 to-transparent opacity-60"></div>
-                    
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
-                        <p class="text-white text-sm md:text-base font-bold text-center">Python</p>
-                    </div>
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-blue-600 via-blue-600/95 to-blue-500/90
-                                opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                                p-4 flex flex-col justify-center items-center text-white">
-                        <div class="text-center space-y-2">
-                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z"/>
-                                <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z"/>
-                                <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z"/>
-                            </svg>
-                            <p class="text-xs font-semibold">Django</p>
-                            <p class="text-xs font-semibold">Scripts</p>
-                            <p class="text-xs">Automatisation</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Compétence 5: PHP/MySQL -->
-            <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                <div class="aspect-square relative">
-                    <img src="src/images porfolio/tumisu-database-1928236_1920.png" 
-                         alt="PHP MySQL" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-purple-600 via-purple-600/50 to-transparent opacity-60"></div>
-                    
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
-                        <p class="text-white text-sm md:text-base font-bold text-center">PHP/MySQL</p>
-                    </div>
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-purple-600 via-purple-600/95 to-purple-500/90
-                                opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                                p-4 flex flex-col justify-center items-center text-white">
-                        <div class="text-center space-y-2">
-                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                            </svg>
-                            <p class="text-xs font-semibold">PHP 8+</p>
-                            <p class="text-xs font-semibold">MySQL</p>
-                            <p class="text-xs">Bases de données</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Compétence 6: WordPress -->
-            <div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-                <div class="aspect-square relative">
-                    <img src="src/images porfolio/madartzgraphics-wordpress-1810632_1920.jpg" 
-                         alt="WordPress" 
-                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-indigo-600 via-indigo-600/50 to-transparent opacity-60"></div>
-                    
-                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
-                        <p class="text-white text-sm md:text-base font-bold text-center">WordPress</p>
-                    </div>
-                    
-                    <div class="absolute inset-0 bg-gradient-to-t from-indigo-600 via-indigo-600/95 to-indigo-500/90
-                                opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                                p-4 flex flex-col justify-center items-center text-white">
-                        <div class="text-center space-y-2">
-                            <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M4.083 9h1.946c.089-1.546.383-2.97.837-4.118A6.004 6.004 0 004.083 9zM10 2a8 8 0 100 16 8 8 0 000-16zm0 2c-.076 0-.232.032-.465.262-.238.234-.497.623-.737 1.182-.389.907-.673 2.142-.766 3.556h3.936c-.093-1.414-.377-2.649-.766-3.556-.24-.56-.5-.948-.737-1.182C10.232 4.032 10.076 4 10 4zm3.971 5c-.089-1.546-.383-2.97-.837-4.118A6.004 6.004 0 0115.917 9h-1.946zm-2.003 2H8.032c.093 1.414.377 2.649.766 3.556.24.56.5.948.737 1.182.233.23.389.262.465.262.076 0 .232-.032.465-.262.238-.234.498-.623.737-1.182.389-.907.673-2.142.766-3.556zm1.166 4.118c.454-1.147.748-2.572.837-4.118h1.946a6.004 6.004 0 01-2.783 4.118zm-6.268 0C6.412 13.97 6.118 12.546 6.03 11H4.083a6.004 6.004 0 002.783 4.118z" clip-rule="evenodd"/>
-                            </svg>
-                            <p class="text-xs font-semibold">CMS</p>
-                            <p class="text-xs font-semibold">Thèmes</p>
-                            <p class="text-xs">Plugins</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Compétence 7: Node.js -->
-<div class="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
-    <div class="aspect-square relative">
-        <img src="src/images porfolio/copyrightfreepictures-node-js-736399_1920.png" 
-             alt="Node.js" 
-             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-        
-        <div class="absolute inset-0 bg-gradient-to-t from-green-600 via-green-600/50 to-transparent opacity-60"></div>
-        
-        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-4">
-            <p class="text-white text-sm md:text-base font-bold text-center">Node.js</p>
-        </div>
-        
-        <div class="absolute inset-0 bg-gradient-to-t from-green-600 via-green-600/95 to-green-500/90
-                    opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                    p-4 flex flex-col justify-center items-center text-white">
-            <div class="text-center space-y-2">
-                <svg class="w-8 h-8 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M2 5a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2V5zm14 1a1 1 0 11-2 0 1 1 0 012 0zM2 13a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2zm14 1a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"/>
-                </svg>
-                <p class="text-xs font-semibold">Backend</p>
-                <p class="text-xs font-semibold">Express.js</p>
-                <p class="text-xs">API</p>
-            </div>
-        </div>
-    </div>
-</div>
-        </div>
-
-        <!-- Statistiques optionnelles -->
-        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-                <p class="text-4xl font-bold text-cyan-500 mb-2">6+</p>
-                <p class="text-gray-600 font-semibold">Technologies</p>
-            </div>
-            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-                <p class="text-4xl font-bold text-cyan-500 mb-2">2+</p>
-                <p class="text-gray-600 font-semibold">Années d'expérience</p>
-            </div>
-            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-                <p class="text-4xl font-bold text-cyan-500 mb-2">4+</p>
-                <p class="text-gray-600 font-semibold">Projets réalisés</p>
-            </div>
-            <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
-                <p class="text-4xl font-bold text-cyan-500 mb-2">100%</p>
-                <p class="text-gray-600 font-semibold">Passion</p>
-            </div>
-              
-        </div>
-    </div>
-    
-
-</section>
-
-<section id="projets" class="py-4 px-10 bg-white">
-    <h1 class="text-3xl font-bold text-gray-800 mb-12 border-b-4 border-cyan-400 inline-block pb-2">PROJETS</h1>
-    
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <!-- Projet 1 -->
-        <div class="relative overflow-hidden rounded-lg shadow-lg h-100 group cursor-pointer">
-            <img src="src/images porfolio/Capture d'écran 2026-02-12 102024.png" alt="" class="w-80 h-70 object-cover">
-            
-            <!-- Texte caché qui apparaît-->
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent 
-                        opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                        p-6 flex flex-col justify-end text-white">
-                <h2 class="text-lg font-bold mt-1">SITE MODERNE </h2>
-                <p class="text-sm p-6">HTML • CSS • JavaScript • LocalStorage</p>
-            </div>
-            <p class="font-bold ">tout en informatique rejoignez-nous</p><br>
-            <!-- Titre visible en bas -->
-            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                <h2 class="text-white font-bold pt-1 bg-cyan-400 w-fit rounded-md px-2">Unipro Tech</h2>
-            </div>
-        </div>
-
-        <!-- Projet 2 -->
-        <div class="relative overflow-hidden rounded-lg shadow-lg h-82 group cursor-pointer">
-            <img src="src/images porfolio/vetements.jpg" alt="Boutique mode" class="w-full h-full object-cover">
-            
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent 
-                        opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                        p-6 flex flex-col justify-end text-white">
-                <h2 class="text-lg font-bold mt-1">SITE VITRINE BOUTIQUE DE MODE</h2>
-                <p class="text-sm p-6 ">HTML • CSS • JavaScript • WordPress</p>
-            </div>
-            
-            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                <h2 class="text-white font-bold pt-1 bg-cyan-400 w-fit rounded-md px-2">Boutique Mode</h2>
-            </div>
-        </div>
-
-    
-
-     <!-- Projet 3-->
-        <div class="relative overflow-hidden rounded-lg shadow-lg h-72 w-80  group cursor-pointer">
-            <img src="src/images porfolio/Capture d'écran 2026-02-13 080630.png" alt="" class="w-full h-full object-cover">
-            
-            <!-- Texte caché qui apparaît au survol -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent 
-                        opacity-0 group-hover:opacity-100 transition-opacity duration-300 
-                        p-6 flex flex-col justify-end text-white">
-                <h2 class="text-lg font-bold mt-1">SITE VENTE DE VOITURES</h2>
-                <p class="text-sm p-6">JAVA•  • POSTGRES • GITHUB</p>
-            </div>
-            
-            <!-- Titre toujours visible en bas -->
-            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                <h2 class="text-white font-bold pt-1 bg-cyan-400 w-fit rounded-md px-2">Vente de Voitures</h2>
-            </div>
-        </div>
-        </div>
-    
-</section>
-        
-    
-
-    
-
-    <!-- Footer-->
-<footer class="bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white pt-16 pb-8">
-    <div class="max-w-7xl mx-auto px-6 md:px-10">
-        
-        <!-- Section principale du footer -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-            
-            <!-- Colonne 1: À propos -->
-            <div class="space-y-4">
-                <div class="flex items-center gap-3">
-                    <img src="src/images porfolio/Design sans titre.png" alt="Logo" class="w-12 h-12">
-                    <h3 class="text-xl font-bold text-white">BathiE M. DiouF</h3>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed">
-                    Développeur Web Full Stack passionné par la création d'applications innovantes et performantes.
-                </p>
-                <!-- Réseaux sociaux -->
-                <div class="flex gap-4 pt-2">
-                    <a href="https://github.com" target="_blank" 
-                       class="w-10 h-10 bg-gray-700 hover:bg-cyan-500 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                    </a>
-                    <a href="https://linkedin.com" target="_blank" 
-                       class="w-10 h-10 bg-gray-700 hover:bg-cyan-500 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                        </svg>
-                    </a>
-                    <a href="mailto:paparafinha20@gmail.com" 
-                       class="w-10 h-10 bg-gray-700 hover:bg-cyan-500 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                        </svg>
-                    </a>
-                    <a href="https://twitter.com" target="_blank" 
-                       class="w-10 h-10 bg-gray-700 hover:bg-cyan-500 rounded-full flex items-center justify-center transition-all duration-300 transform hover:scale-110">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Colonne 2: Navigation -->
-            <div>
-                <h4 class="text-lg font-bold mb-6 text-white">Navigation</h4>
-                <ul class="space-y-3">
-                    <li>
-                        <a href="#presentation" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group">
-                            <span class="w-0 group-hover:w-2 h-0.5 bg-cyan-400 transition-all duration-300"></span>
-                            Accueil
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#formation" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group">
-                            <span class="w-0 group-hover:w-2 h-0.5 bg-cyan-400 transition-all duration-300"></span>
-                            Formation
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#experiences" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group">
-                            <span class="w-0 group-hover:w-2 h-0.5 bg-cyan-400 transition-all duration-300"></span>
-                            Expériences
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#competences" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group">
-                            <span class="w-0 group-hover:w-2 h-0.5 bg-cyan-400 transition-all duration-300"></span>
-                            Compétences
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#projets" class="text-gray-400 hover:text-cyan-400 transition-colors duration-300 flex items-center gap-2 group">
-                            <span class="w-0 group-hover:w-2 h-0.5 bg-cyan-400 transition-all duration-300"></span>
-                            Projets
-                        </a>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Colonne 3: Services -->
-            <div>
-                <h4 class="text-lg font-bold mb-6 text-white">Services</h4>
-                <ul class="space-y-3 text-gray-400 text-sm">
-                    <li class="flex items-start gap-2">
-                        <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                        </svg>
-                        <span>Développement Web</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                        </svg>
-                        <span>Applications Full Stack</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                        </svg>
-                        <span>Design Responsive</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                        <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                        </svg>
-                        <span>Maintenance & Support</span>
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Colonne 4: Contact -->
-            <div>
-                <h4 class="text-lg font-bold mb-6 text-white" id="contact">Contact</h4>
-                <ul class="space-y-4 text-gray-400 text-sm">
-                    <li class="flex items-start gap-3">
-                        <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
-                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
-                        </svg>
-                        <div>
-                            <p class="font-semibold text-white mb-1">Email</p>
-                            <a href="mailto:paparafinha20@gmail.com" class="hover:text-cyan-400 transition-colors">
-                                paparafinha20@gmail.com
-                            </a>
-                        </div>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
-                        </svg>
-                        <div>
-                            <p class="font-semibold text-white mb-1">Téléphone</p>
-                            <a href="tel:+221705579566" class="hover:text-cyan-400 transition-colors">
-                                +221 70 557 95 66
-                            </a>
-                        </div>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <svg class="w-5 h-5 text-cyan-400 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
-                        </svg>
-                        <div>
-                            <p class="font-semibold text-white mb-1">Localisation</p>
-                            <p>Dakar,Parcelles,Sénégal</p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-
-        </div>
-
-        <!-- Séparateur -->
-        <div class="border-t border-gray-700 my-8"></div>
-
-        <!-- Section bas du footer -->
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="text-gray-400 text-sm text-center md:text-left">
-                © 2026 <span class="text-cyan-400 font-semibold">B. Massamba Diouf</span> - Développeur Full Stack DevOps
-                <span class="mx-2">•</span>
-                Tous droits réservés.
-            </p>
-            
-            <!-- Liens-->
-            <div class="flex gap-6 text-sm">
-                <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Mentions légales</a>
-                <a href="#" class="text-gray-400 hover:text-cyan-400 transition-colors">Politique de confidentialité</a>
-            </div>
-        </div>
-
-        <!-- Bouton retour en haut -->
-        <div class="mt-8 text-center">
-            <a href="#" 
-               class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r text-orange-800 font-semibold rounded-full hover:from-cyan-600 hover:to-blue-600 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
-                <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-                </svg>
-                Retour en haut
-            </a>
-        </div>
-
-    </div>
-</footer>
-
-<!-- Script pour le bouton "Retour en haut" -->
-<script>
-    // Smooth scroll vers le haut
-    document.querySelector('footer a[href="#"]').addEventListener('click', function(e) {
-        e.preventDefault();
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
-</script>
+<script>document.querySelectorAll("[data-cv]").forEach(a=>a.href="data:application/pdf;base64,JVBERi0xLjQKJdPr6eEKMSAwIG9iago8PC9DcmVhdG9yIChDaHJvbWl1bSkKL1Byb2R1Y2VyIChTa2lhL1BERiBtMTU5KQovQ3JlYXRpb25EYXRlIChEOjIwMjYxMjMwMDE1ODE4KzAwJzAwJykKL01vZERhdGUgKEQ6MjAyNjEyMzAwMTU4MTgrMDAnMDAnKT4+CmVuZG9iagozIDAgb2JqCjw8L2NhIDEKL0JNIC9Ob3JtYWw+PgplbmRvYmoKNyAwIG9iago8PC9UeXBlIC9Bbm5vdAovU3VidHlwZSAvTGluawovRiA0Ci9Cb3JkZXIgWzAgMCAwXQovUmVjdCBbMTgwIDc0OS42Njk5OCAzNDQuMjUgNzYwLjkxOTk4XQovQSA8PC9UeXBlIC9BY3Rpb24KL1MgL1VSSQovVVJJIChtYWlsdG86YmF0aGllbWFzc2FtYmFkaW91Zjg0QGdtYWlsLmNvbSk+Pj4+CmVuZG9iago4IDAgb2JqCjw8L1R5cGUgL0Fubm90Ci9TdWJ0eXBlIC9MaW5rCi9GIDQKL0JvcmRlciBbMCAwIDBdCi9SZWN0IFs3OC43NSA3MzYuMTY5OTggMjIyIDc0Ny40MTk5OF0KL0EgPDwvVHlwZSAvQWN0aW9uCi9TIC9VUkkKL1VSSSAoaHR0cHM6Ly9naXRodWIuY29tL01hc3NhbWJhLWNvbW1pdHMpPj4+PgplbmRvYmoKOSAwIG9iago8PC9UeXBlIC9Bbm5vdAovU3VidHlwZSAvTGluawovRiA0Ci9Cb3JkZXIgWzAgMCAwXQovUmVjdCBbMjc1LjI1IDczNi4xNjk5OCA1MDUuNSA3NDcuNDE5OThdCi9BIDw8L1R5cGUgL0FjdGlvbgovUyAvVVJJCi9VUkkgKGh0dHBzOi8vbGlua2VkaW4uY29tL2luL2JhdGhpZS1tYXNzYW1iYS1kaW91Zi0zYTYxNTUzNzMpPj4+PgplbmRvYmoKMTAgMCBvYmoKPDwvVHlwZSAvQW5ub3QKL1N1YnR5cGUgL0xpbmsKL0YgNAovQm9yZGVyIFswIDAgMF0KL1JlY3QgWzQzMC41IDM5Mi42Njk5OCA0ODguMjUgNDAzLjkxOTk4XQovQSA8PC9UeXBlIC9BY3Rpb24KL1MgL1VSSQovVVJJIChodHRwczovL2dpdGh1Yi5jb20vTWFzc2FtYmEtY29tbWl0cy9wYXJmdW0tc2hvcCk+Pj4+CmVuZG9iagoxMSAwIG9iago8PC9UeXBlIC9Bbm5vdAovU3VidHlwZSAvTGluawovRiA0Ci9Cb3JkZXIgWzAgMCAwXQovUmVjdCBbNDk1Ljc1IDM5Mi42Njk5OCA1NTAuNSA0MDMuOTE5OThdCi9BIDw8L1R5cGUgL0FjdGlvbgovUyAvVVJJCi9VUkkgKGh0dHBzOi8vcGFyZnVtLXNob3AtcGkudmVyY2VsLmFwcC8pPj4+PgplbmRvYmoKMTIgMCBvYmoKPDwvVHlwZSAvQW5ub3QKL1N1YnR5cGUgL0xpbmsKL0YgNAovQm9yZGVyIFswIDAgMF0KL1JlY3QgWzMzNi43NSAzMzAuNDE5OTggMzk0LjUgMzQxLjY2OTk4XQovQSA8PC9UeXBlIC9BY3Rpb24KL1MgL1VSSQovVVJJIChodHRwczovL2dpdGh1Yi5jb20vTWFzc2FtYmEtY29tbWl0cy9CaWJsaW90aGVxdWUpPj4+PgplbmRvYmoKMTMgMCBvYmoKPDwvVHlwZSAvQW5ub3QKL1N1YnR5cGUgL0xpbmsKL0YgNAovQm9yZGVyIFswIDAgMF0KL1JlY3QgWzI0MS41IDI2OC4xNjk5OCAyOTguNSAyNzkuNDE5OThdCi9BIDw8L1R5cGUgL0FjdGlvbgovUyAvVVJJCi9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS9NYXNzYW1iYS1jb21taXRzL2FwcF9tZXRlbyk+Pj4+CmVuZG9iagoxNCAwIG9iago8PC9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9MZW5ndGggNTg0Mz4+IHN0cmVhbQp4nO1d267ctpJ976/Q8wFGYVWxeAEOBvBlO88ZGMgHnDlJMLADJOf/gYG6RYnq1tpiqdXeO872g2FLLV6KZN1rsWfJ5z+d61z3X3313+Spz5Rz6v719fTHaXjPPrlO1MU+BZLuz3+ffv5H9/vpj5P0xHpuYv7Xv76eeheT73rSkLueRaX7nx+724d//nr64Ufpfv3PSaWj6LqQUkdD878MTziGqyde+eqJarp6kkSvnuSwaPn959MPn3wn0os457j7/MuJLmSgTrnPLrB2MXWfv57+6ZzT/+4+/9+JuSfOSWLnus//2/3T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NzYxLjM2MzY1XSA4NSBbNjM0Ljk0MzE4IDAgNzYxLjM2MzY1IDYzOS4yMDQ1MyAwIDAgNjM3Ljc4NDEyIDAgMCA2NDIuMDQ1NDcgMCA3NDEuNDc3MjldIDExMCBbNjc2LjEzNjM1IDAgMCA5NDguODYzNjVdIDEzMSAxMzMgNTYzLjkyMDQ3IDE0NCBbNjIwLjczODY1IDAgNTU4LjIzODY1IDU1OC4yMzg2NSAwIDYyMC43Mzg2NV0gMTUxIDE1NCA1ODIuMzg2MzUgMTYwIFszNjAuNzk1NDQgNjA5LjM3NSAwIDAgNTkwLjkwOTEyXSAxNjcgMTc5IDIzNy4yMTU5MSAxODAgWzU0NC4wMzQxMiAwIDAgMjM3LjIxNTkxIDAgMCAwIDg2OS4zMTgxOCAwIDAgNTg1LjIyNzI5XSAxOTUgWzU5Ni41OTA4OF0gMjA3IDIwOSA2MDkuMzc1IDIxMCBbMzcyLjE1OTA5IDAgMCA1MjIuNzI3MjkgMCAwIDAgMzYzLjYzNjM1IDAgMCA1ODAuOTY1ODhdIDIzMCBbNTU2LjgxODE4IDAgMCA4MTIuNV0gMjM4IFs1MzkuNzcyNzEgMCA1NTYuODE4MThdIDI1OSBbNjI1IDQ2NC40ODg2NSA2MDUuMTEzNjUgNjM2LjM2MzY1IDY0Mi4wNDU0NyA2MDcuOTU0NTMgNjIzLjU3OTUzIDU3MS4wMjI3MSA2MTYuNDc3MjkgNjIzLjU3OTUzXSAyODQgMjg1IDM2Mi4yMTU5MSAyOTAgWzkzNi4wNzk1MyAzNjIuMjE1OTEgMzYyLjIxNTkxXSAzMDAgWzM1Ni41MzQwOSAwIDAgMCA0NjAuMjI3MjZdIDMxMSBbMTAwMCAwIDAgMTg0LjY1OTA5XSAzMjQgWzI3OS44Mjk1Nl0gMzI1IDMyOCAyNzUuNTY4MTggMzI5IFsyNzkuODI5NTZdIDMzNCBbMjc1LjU2ODE4XSA0NDkgWzI4MS4yNV1dCi9EVyA1MDA+PgplbmRvYmoKMjQgMCBvYmoKPDwvRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDU1Nz4+IHN0cmVhbQp4nF2Uy46jMBBF93yFl92LFrYBE6QoEk8pi3loMv0BBJwM0oQgQhb5+xE+7kyrF4l0VK9b5aLCcl/tx2ER4c/52h3sIk7D2M/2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OAovQ2FwSGVpZ2h0IC03MjcuMjcyNzEKL0l0YWxpY0FuZ2xlIDAKL0ZvbnRCQm94IFstNTA5LjIzMjk0IC0yNDguOTM0NjYgMjU4My4wOTY3IDEwOTAuOTA5MDZdCi9Gb250RmlsZTIgMjUgMCBSPj4KZW5kb2JqCjI3IDAgb2JqCjw8L1R5cGUgL0ZvbnQKL0ZvbnREZXNjcmlwdG9yIDI2IDAgUgovQmFzZUZvbnQgL0NBQUFBQStJbnRlci1Cb2xkCi9TdWJ0eXBlIC9DSURGb250VHlwZTIKL0NJRFRvR0lETWFwIC9JZGVudGl0eQovQ0lEU3lzdGVtSW5mbyA8PC9SZWdpc3RyeSAoQWRvYmUpCi9PcmRlcmluZyAoSWRlbnRpdHkpCi9TdXBwbGVtZW50IDA+PgovVyBbMCBbMTA0OS43MTU5NCAwIDc0Ny44NjkzMl0gMTYgWzY2MC44NjY0Nl0gMjQgWzYxMi41NzEwNF0gMzUgWzU4NC44NzIxMyA3NjAuNjUzMzhdIDQyIFsyODAuNTM5NzZdIDU2IFs1NjcuNDcxNjIgMCAwIDkxNC43NzI3MSAwIDAgNzM1LjA4NTIxXSA2NyBbNzgxLjk2MDIxXSA4NSBbNjQ3LjcyNzI5IDAgMCA2NTYuMjUgMCAwIDY1NC44Mjk1MyAwIDAgNjY4LjMyMzg1IDAgNzI5LjQwMzM4XSAxMTAgWzc0Ny44NjkzMl0gMTMxIDEzMyA1ODAuMjU1NjggMTQ0IFs2MzUuMjk4MjggMCA1ODcuMzU3OTcgMCAwIDYzNS4yOTgyOF0gMTUxIDE1NCA1OTcuNjU2MjUgMTYwIFszODUuNjUzNDEgNjMzLjE2NzYgMCAwIDYyNC4yODk3OSAwIDAgMjcyLjAxNzA2XSAxODAgWzU4MS42NzYxNSAwIDAgMjcyLjAxNzA2IDAgMCAwIDkxMS45MzE4MiAwIDAgNjIxLjgwMzk2XSAxOTUgWzYxMy42MzYzNV0gMjA3IDIwOSA2MzIuNDU3NCAyMTAgWzQwOC43MzU4MSAwIDAgNTYxLjc4OTc5IDAgMCAwIDM4OC40OTQzMiAwIDAgNjIxLjgwMzk2XSAyMzAgWzU4NS45Mzc1XSAyMzggWzU3My44NjM2NSAwIDU4NS45Mzc1XSAyNjAgWzQ4OS4zNDY1OSA2MjkuOTcxNjIgNjU5LjQ0NjA0XSAyODUgMjkyIDQwOS4wOTA5MSAzMDQgWzQ2OC43NV0gMzI0IFszMDIuOTExOTNdIDM1OCBbNDc2LjU2MjVdIDQ0OSBbMjMxLjg4OTIxXV0KL0RXIDEwMDA+PgplbmRvYmoKMjggMCBvYmoKPDwvRmlsdGVyIC9GbGF0ZURlY29kZQovTGVuZ3RoIDQ3OT4+IHN0cmVhbQp4nF2UTY6jMBCF95zCy+5FC9tgEySEFAxILOZHw/QBCDgZpIlBDlnk9iPquTOtXgTpU7mq3rOrEpuu7ty8sfinX8bebuw8u8nb23L3o2Une5ldJCSb5nELRN/xOqxRbLq6f9w2e+3ceYmKgrH4l73Mt80/2MtxWk72NYp/+Mn62V3Yy7vpX6O4v6/rX3u1bmM8Kks22XMUm2/D+n24WhZT2ls3WbfN2+Pt3fT/T/x+rJZJYgE14zLZ2zqM1g/uYqOCc85LVrRt25aRddOXeJIj7XQe/wyejsuSFZynotxJcJAEHUCKSB5BOVESYgZUgWpQA2qI0gTUEilFpDgIVRT6KVRRCQhVVEqkoUxBiw4xTXRABw0PB3RoUDNHng4EtxodcpzU6JBnIHQ4pqADKMTgvQqxChRiuIkKHjRuooJOjZswQSduwrREGW6ihpYMyuocBGW1AUFZo0Hw3qBDBp0t3GakU4iaSIISxCQpEyk8SFItNGoqUiaMQIzTCIVZSb5Mjkh235IL0ihk+rmXhFN5+FxBfVR4zurHMeSmcJTDe45xa8IDQPwRyjRO1qAaj5rR8wtOxQSHo0QEBei5b8S+uc91G+/eW7fRetOK7cs1O/v8B1iXdc/af/8AQkEGmQplbmRzdHJlYW0KZW5kb2JqCjYgMCBvYmoKPDwvVHlwZSAvRm9udAovU3VidHlwZSAvVHlwZTAKL0Jhc2VGb250IC9DQUFBQUErSW50ZXItQm9sZAovRW5jb2RpbmcgL0lkZW50aXR5LUgKL0Rlc2NlbmRhbnRGb250cyBbMjcgMCBSXQovVG9Vbmljb2RlIDI4IDAgUj4+CmVuZG9iagp4cmVmCjAgMjkKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDc0MjkgMDAwMDAgbiAKMDAwMDAwMDE1NSAwMDAwMCBuIAowMDAwMDExNjk5IDAwMDAwIG4gCjAwMDAwMjAzMDIgMDAwMDAgbiAKMDAwMDAyNjc2NCAwMDAwMCBuIAowMDAwMDAwMTkyIDAwMDAwIG4gCjAwMDAwMDAzNzQgMDAwMDAgbiAKMDAwMDAwMDU1MiAwMDAwMCBuIAowMDAwMDAwNzUzIDAwMDAwIG4gCjAwMDAwMDA5NDcgMDAwMDAgbiAKMDAwMDAwMTEyOCAwMDAwMCBuIAowMDAwMDAxMzIzIDAwMDAwIG4gCjAwMDAwMDE1MTQgMDAwMDAgbiAKMDAwMDAwNzcxOSAwMDAwMCBuIAowMDAwMDA3Nzc1IDAwMDAwIG4gCjAwMDAwMDc4MjQgMDAwMDAgbiAKMDAwMDAxMDcwMCAwMDAwMCBuIAowMDAwMDEwOTA3IDAwMDAwIG4gCjAwMDAwMTEzMDQgMDAwMDAgbiAKMDAwMDAxMTg1MyAwMDAwMCBuIAowMDAwMDE4MjQ1IDAwMDAwIG4gCjAwMDAwMTg0OTAgMDAwMDAgbiAKMDAwMDAxOTY3NCAwMDAwMCBuIAowMDAwMDIwNDQ3IDAwMDAwIG4gCjAwMDAwMjUwNzkgMDAwMDAgbiAKMDAwMDAyNTMyMSAwMDAwMCBuIAowMDAwMDI2MjE0IDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSAyOQovUm9vdCAxNiAwIFIKL0luZm8gMSAwIFI+PgpzdGFydHhyZWYKMjY5MDYKJSVFT0YK");</script>
 </body>
 </html>
